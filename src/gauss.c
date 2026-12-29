@@ -11,23 +11,19 @@ int eliminate(Matrix *mat, Matrix *b){
     double m;
 
     for (k = 0; k < n; k++) {
-        int p = k;
-        double t;
+        int max = k;
+        double *w;
         for (i = k + 1; i < n; i++)
-            if (fabs(mat->data[i][k]) > fabs(mat->data[p][k]))
-                p = i;
-        if (mat->data[p][k] == 0.0)
+            if (fabs(mat->data[i][k]) > fabs(mat->data[max][k]))
+                max = i;
+        if (mat->data[max][k] == 0.0)
             return 1;
-        if (p != k) {
-            for (j = 0; j < n; j++) {
-                t = mat->data[k][j];
-                mat->data[k][j] = mat->data[p][j];
-                mat->data[p][j] = t;
-            }
-            t = b->data[k][0];
-            b->data[k][0] = b->data[p][0];
-            b->data[p][0] = t;
-        }
+        w = mat->data[k];
+        mat->data[k] = mat->data[max];
+        mat->data[max] = w;
+        w = b->data[k];
+        b->data[k] = b->data[max];
+        b->data[max] = w;
         for (i = k + 1; i < n; i++) {
             m = mat->data[i][k] / mat->data[k][k];
             mat->data[i][k] = 0.0;
