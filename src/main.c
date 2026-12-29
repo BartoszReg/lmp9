@@ -18,7 +18,7 @@ int main(int argc, char ** argv) {
 
 	res = eliminate(A,b);
 	x = createMatrix(b->r, 1);
-	if (x != NULL) {s
+	if (x != NULL) {
 		res = backsubst(x,A,b);
 
 		printToScreen(x);
