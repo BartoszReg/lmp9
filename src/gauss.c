@@ -1,4 +1,5 @@
 #include "gauss.h"
+#include <math.h>
 
 /**
  * Zwraca 0 - eliminacja zakonczona sukcesem
@@ -10,8 +11,19 @@ int eliminate(Matrix *mat, Matrix *b){
     double m;
 
     for (k = 0; k < n; k++) {
-        if (mat->data[k][k] == 0.0)
+        int max = k;
+        double *w;
+        for (i = k + 1; i < n; i++)
+            if (fabs(mat->data[i][k]) > fabs(mat->data[max][k]))
+                max = i;
+        if (mat->data[max][k] == 0.0)
             return 1;
+        w = mat->data[k];
+        mat->data[k] = mat->data[max];
+        mat->data[max] = w;
+        w = b->data[k];
+        b->data[k] = b->data[max];
+        b->data[max] = w;
         for (i = k + 1; i < n; i++) {
             m = mat->data[i][k] / mat->data[k][k];
             mat->data[i][k] = 0.0;
